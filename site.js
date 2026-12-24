@@ -7,8 +7,13 @@ let preference;
 let language = /^zh\b/i.test(navigator.language) ? "zh-CN" : "en";
 try {
   preference = localStorage.getItem("unlockmac-theme");
-  language = localStorage.getItem("unlockmac-language") || language;
+  const saved = localStorage.getItem("unlockmac-language");
+  if (saved === "zh-CN" || saved === "en") language = saved;
 } catch {}
+
+// A shared link overrides the preference only for this visit.
+const linkedLanguage = new URLSearchParams(location.search).get("lang");
+if (linkedLanguage === "zh-CN" || linkedLanguage === "en") language = linkedLanguage;
 
 const translate = (zh, en) => language === "en" ? en : zh;
 
@@ -90,6 +95,7 @@ function registerTranslations(attribute, property) {
 registerTranslations("data-en", "textContent");
 registerTranslations("data-description-en", "content");
 registerTranslations("data-alt-en", "alt");
+registerTranslations("data-src-en", "src");
 registerTranslations("data-label-en");
 
 const languageButton = $(".language-switch");
@@ -106,6 +112,11 @@ function applyLanguage() {
 languageButton.onclick = () => {
   language = translate("en", "zh-CN");
   try { localStorage.setItem("unlockmac-language", language); } catch {}
+  if (linkedLanguage !== null) {
+    const url = new URL(location.href);
+    url.searchParams.set("lang", language);
+    try { history.replaceState(history.state, "", url); } catch {}
+  }
   applyLanguage();
 };
 applyLanguage();

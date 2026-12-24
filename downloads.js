@@ -1,5 +1,5 @@
 // 填写公开下载地址。空字符串代表该平台暂未开放下载。
 window.unlockMacDownloads = {
-  mac: "./downloads/UnlockMac-1.1.5.dmg",
+  mac: "./downloads/UnlockMac-1.1.6.dmg",
   iphone: ""
 };
