@@ -95,7 +95,8 @@ h1 {
 h1 span:last-child {color:var(--secondary)}
 html:lang(en) h1 {font-size:clamp(46px,5.5vw,80px)}
 .get small:empty {display:none}
-.intro p {margin:21px 0 37px;color:var(--muted);font-size:clamp(15px,1.2vw,18px)}
+.intro p {max-width:min(95%,435px);line-height:1.7;text-wrap:balance;margin:21px 0 34px;color:var(--muted);font-size:clamp(15px,1.2vw,18px)}
+html:lang(zh) .intro p span {display:block}
 .downloads {gap:12px;width:min(100% - 26px,418px)}
 .get {
   flex:1;justify-content:center;gap:9px;min-height:52px;
@@ -222,7 +223,7 @@ section a {font-weight:550;color:var(--ink);text-decoration:underline;text-under
   .intro {width:100%;text-align:center}
   h1 {font-size:clamp(43px,9.7vw,66px);padding-inline-start:.43em}
   html:lang(en) h1 {font-size:clamp(38px,11.6vw,74px);padding-inline-start:0}
-  .intro p {margin:15px auto 25px}
+  .intro p {margin:15px auto 25px;max-width:min(100%,420px);text-wrap:balance}
   .downloads {width:min(100%,410px);margin-inline:auto}
   .showcase {width:min(100%,580px)}
   .topbar {min-height:82px}

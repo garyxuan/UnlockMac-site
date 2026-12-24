@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" data-description-en="Pair your iPhone and Mac over Bluetooth. Lock your Mac as you walk away, then wake it or unlock it when you return." content="用蓝牙配对 iPhone 和 Mac。随身带着 iPhone，步行离开时锁屏，回来时唤醒 Mac，也可以选择开启自动解锁。">
-  <title data-en="UnlockMac · Lock and unlock your Mac with your iPhone">UnlockMac · 用 iPhone 自动锁定和解锁 Mac</title>
+  <meta name="description" data-description-en="Pair your iPhone and Mac over Bluetooth. Lock your Mac as you walk away, then wake it or unlock it when you return." content="带着 iPhone 离开，Mac 自动锁屏。回到桌前，你可以让 Mac 亮屏或直接解锁，手机留在口袋里就好。">
+  <title data-en="UnlockMac · Lock and unlock your Mac with your iPhone">UnlockMac · 解锁 Mac，不用掏手机</title>
   <link rel="icon" href="./assets/icon.png" type="image/png">
-  <link rel="stylesheet" href="./site.css">
-  <script src="./downloads.js" defer></script>
-  <script src="./site.js" defer></script>
+  <link rel="stylesheet" href="./site.css?v=37">
+  <script src="./downloads.js?v=37" defer></script>
+  <script src="./site.js?v=37" defer></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -43,8 +43,8 @@
 
   <main class="wrap hero">
     <div class="intro">
-      <h1><span data-en="Walk away.">离开，锁屏。</span><br><span data-en="Come back.">回来，解锁。</span></h1>
-      <p data-en="Your iPhone locks and unlocks your Mac.">随身带上 iPhone，让 Mac 感知你的远近。</p>
+      <h1><span data-en="Your iPhone">解锁 Mac，</span><br><span data-en="is the key.">不用掏手机。</span></h1>
+      <p><span data-en="Keep it in your pocket. Your Mac locks when you leave">带着 iPhone 离开，Mac 自动锁屏。</span> <span data-en="and can wake up or unlock when you return.">回来时，只亮屏还是直接解锁，随你选。</span></p>
       <div class="downloads">
         <a class="get primary" href="#guide" data-platform="mac">
           <svg aria-hidden="true"><use href="#mac"/></svg>
@@ -64,15 +64,15 @@
             <div class="desktop">
               <div class="window">
                 <div class="titlebar" aria-hidden="true"><i></i>UnlockMac</div>
-                <img class="light-only" src="./assets/mac-light.png" data-alt-en="Paired iPhone and Auto Unlock settings on Mac" alt="Mac 端配对与自动解锁设置">
-                <img class="dark-only" src="./assets/mac-dark.png" data-alt-en="Paired iPhone and Auto Unlock settings on Mac" alt="Mac 端配对与自动解锁设置">
+                <img class="light-only" src="./assets/mac-light.png?v=37" data-alt-en="Paired iPhone and Auto Unlock settings on Mac" alt="Mac 端配对与自动解锁设置">
+                <img class="dark-only" src="./assets/mac-dark.png?v=37" data-alt-en="Paired iPhone and Auto Unlock settings on Mac" alt="Mac 端配对与自动解锁设置">
               </div>
             </div>
           </div>
           <div class="base"></div>
         </div>
-        <img class="handset light-only" src="./assets/iphone-light.png" width="1350" height="2760" data-alt-en="Connected Mac on iPhone, with controls to lock the Mac or wake its display" alt="iPhone 上已连接的 Mac，可查看锁屏和亮屏设置，手动锁定 Mac 或唤醒显示器">
-        <img class="handset dark-only" src="./assets/iphone-dark.png" width="1350" height="2760" data-alt-en="Connected Mac on iPhone, with controls to lock the Mac or wake its display" alt="iPhone 上已连接的 Mac，可查看锁屏和亮屏设置，手动锁定 Mac 或唤醒显示器">
+        <img class="handset light-only" src="./assets/iphone-light.png?v=37" width="1350" height="2760" data-alt-en="Connected Mac on iPhone, with controls to lock the Mac or wake its display" alt="iPhone 上已连接的 Mac，可查看锁屏和亮屏设置，手动锁定 Mac 或唤醒显示器">
+        <img class="handset dark-only" src="./assets/iphone-dark.png?v=37" width="1350" height="2760" data-alt-en="Connected Mac on iPhone, with controls to lock the Mac or wake its display" alt="iPhone 上已连接的 Mac，可查看锁屏和亮屏设置，手动锁定 Mac 或唤醒显示器">
       </div>
     </figure>
   </main>
@@ -95,9 +95,9 @@
       <p data-instructions="iphone" data-en="The iPhone app is coming soon.">iPhone 版即将上线。</p>
     </section>
     <section>
-      <h3 data-en="Pair your devices">完成配对</h3>
-      <p data-en="Generate a QR code on your Mac. Scan it with your iPhone and verify your identity. If the pairing codes match, confirm on your Mac.">在 Mac 生成二维码，用 iPhone 扫码并完成身份验证。两端配对码一致后，在 Mac 确认。</p>
-      <p data-en="Automatic locking, wake and unlock are off by default. Turn them on from the Mac menu bar after pairing.">锁屏、亮屏和自动解锁默认关闭。配对后，在 Mac 菜单栏按需开启。</p>
+      <h3 data-en="Pair your devices">第一次连接</h3>
+      <p data-en="Open UnlockMac on both devices. Scan the QR code on your Mac with your iPhone and verify your identity. If the codes match, confirm on your Mac.">两端都打开 UnlockMac，用 iPhone 扫描 Mac 上的二维码并验证身份。两边的配对码一样，就在 Mac 上点确认。</p>
+      <p data-en="Open UnlockMac in the Mac menu bar to choose what happens when you leave and when you return. All three options are off by default.">点 Mac 菜单栏里的 UnlockMac，选好离开时要不要锁屏，回来时是亮屏还是解锁。这些选项默认关闭。</p>
     </section>
   </dialog>
 
@@ -105,17 +105,17 @@
     <h2 tabindex="-1" autofocus id="privacy-heading" data-en="Privacy &amp; security">安全与隐私</h2>
     <button class="round dismiss" aria-label="关闭" data-label-en="Close"><svg aria-hidden="true"><use href="#close"/></svg></button>
     <section>
-      <h3 data-en="Direct connection">两端直接通信</h3>
-      <p data-en="Your paired devices exchange encrypted messages over Bluetooth. For walking detection, your iPhone shares only whether you walked recently. Your location and step count stay on your iPhone.">配对后，iPhone 和 Mac 通过蓝牙交换加密信息。检测步行时，iPhone 只发送最近是否步行的状态，不发送位置或步数明细。</p>
+      <h3 data-en="What your iPhone shares">手机会发给 Mac 什么？</h3>
+      <p data-en="Your iPhone and Mac talk over an encrypted Bluetooth connection. To detect a walk, your iPhone tells your Mac if you’ve been walking recently. It doesn’t share your location or step count.">iPhone 和 Mac 通过蓝牙加密通信。判断你有没有走动时，手机只告诉 Mac 你最近是否步行过，不会发送位置或步数。</p>
     </section>
     <section>
-      <h3 data-en="Auto Unlock is optional">自动解锁由你开启</h3>
-      <p data-en="When enabled, your login password is stored in the local keychain on your Mac. Anyone with your paired iPhone may trigger an unlock. Use this only on personal devices.">开启后，登录密码保存在 Mac 本机钥匙串中。持有配对手机的人也可能触发解锁，请仅在个人设备上使用。</p>
-      <p data-en="Turning Auto Unlock off keeps the password. To delete it, remove the saved password in UnlockMac settings on your Mac or unpair the devices.">关闭自动解锁会保留密码。要删除，请在 Mac 设置中选择「删除密码」或移除配对。</p>
+      <h3 data-en="Where your password stays">密码存在哪里？</h3>
+      <p data-en="If you turn on Auto Unlock, your login password stays in your Mac’s keychain. Anyone carrying your paired iPhone could unlock your Mac. Only use this feature on personal devices.">开启自动解锁后，登录密码只保存在这台 Mac 的钥匙串里。别人拿着配对的 iPhone 也可能解锁你的 Mac，请只在个人设备上使用。</p>
+      <p data-en="Turning Auto Unlock off keeps the password. To delete it, remove the saved password in UnlockMac settings on your Mac or unpair the devices.">关闭自动解锁后，密码仍会保留。要清除它，在 Mac 端的 UnlockMac 设置里点「删除密码」或移除配对。</p>
     </section>
     <section>
-      <h3 data-en="Check before leaving">锁屏仍需确认</h3>
-      <p data-en="Bluetooth conditions and iPhone background activity can affect detection. Check that your Mac is locked before leaving and keep the macOS automatic screen lock enabled.">蓝牙环境和 iPhone 后台状态会影响感应。离开前请确认 Mac 已锁定，并保留系统自动锁屏设置。</p>
+      <h3 data-en="Before you step away">离开前，看一眼屏幕</h3>
+      <p data-en="A weak Bluetooth signal or limits on background activity can delay locking. Check that your Mac has locked and keep the built-in macOS screen lock on.">蓝牙信号和 iPhone 后台运行状态可能影响锁屏。离开前请确认 Mac 已锁定，也请保留 macOS 自带的自动锁屏设置。</p>
     </section>
   </dialog>
 </body>
