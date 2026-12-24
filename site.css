@@ -207,6 +207,9 @@ section a {font-weight:550;color:var(--ink);text-decoration:underline;text-under
   dialog {padding:23px}
   h2 {font-size:21px;margin-bottom:20px}
 }
+@media(max-width:460px), (min-width:841px) and (max-width:1030px) {
+  html:lang(zh) .get small {display:none}
+}
 @media(max-width:372px) {
   .downloads {gap:7px}
   .get {gap:3px;min-height:44px}

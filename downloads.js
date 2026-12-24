@@ -17,12 +17,9 @@ const macReleases = [
   }
 ];
 
-const iphoneStoreURL = "https://apps.apple.com/app/id6851558014";
-const iphoneAvailable = false;
-
 const currentMac = macReleases[0];
 window.unlockMacDownloads = {
   mac: "./downloads/UnlockMac-" + currentMac.version + "-" + currentMac.build + ".dmg",
-  iphone: iphoneAvailable ? iphoneStoreURL : "",
+  iphone: "https://apps.apple.com/app/id6851558014",
   releases: macReleases
 };
