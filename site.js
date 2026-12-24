@@ -4,17 +4,24 @@ const $ = selector => document.querySelector(selector);
 const all = selector => document.querySelectorAll(selector);
 const media = window.matchMedia("(prefers-color-scheme: dark)");
 let preference;
-try { preference = localStorage.getItem("unlockmac-theme"); } catch {}
+let language = /^zh\b/i.test(navigator.language) ? "zh-CN" : "en";
+try {
+  preference = localStorage.getItem("unlockmac-theme");
+  language = localStorage.getItem("unlockmac-language") || language;
+} catch {}
+
+const translate = (zh, en) => language === "en" ? en : zh;
 
 function applyTheme() {
   const theme = preference || (media.matches ? "dark" : "light");
   document.documentElement.dataset.theme = theme;
-  const label = theme === "dark" ? "切换到浅色外观" : "切换到深色外观";
+  const label = theme === "dark" ? translate("切换到浅色外观", "Switch to light mode")
+                                 : translate("切换到深色外观", "Switch to dark mode");
   $(".theme-switch").setAttribute("aria-label", label);
   $(".theme-switch").title = label;
   $('link[rel="icon"]').href = theme === "dark" ? "./assets/icon-dark.png" : "./assets/icon.png";
 }
-applyTheme();
+
 media.addEventListener("change", applyTheme);
 $(".theme-switch").onclick = () => {
   preference = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
@@ -22,31 +29,13 @@ $(".theme-switch").onclick = () => {
   applyTheme();
 };
 
-const guide = $("#guide");
-const viewer = $("#viewer");
-
 function openPanel(dialog) {
   dialog.showModal();
   dialog.scrollTop = 0;
 }
 
-function showScreenshot(platform) {
-  const image = platform === "mac" ? $(".devices .window") : $(".devices .phone-screen");
-  $("#preview").replaceChildren(image.cloneNode(true));
-  all("[data-show]").forEach(tab => tab.setAttribute("aria-pressed", String(tab.dataset.show === platform)));
-}
-
 all("[data-panel]").forEach(button => {
   button.onclick = () => openPanel(document.getElementById(button.dataset.panel));
-});
-all("[data-zoom]").forEach(button => {
-  button.onclick = () => {
-    showScreenshot(button.dataset.zoom);
-    openPanel(viewer);
-  };
-});
-all("[data-show]").forEach(tab => {
-  tab.onclick = () => showScreenshot(tab.dataset.show);
 });
 all("dialog").forEach(dialog => {
   dialog.querySelector(".dismiss").onclick = () => dialog.close();
@@ -58,26 +47,65 @@ all("dialog").forEach(dialog => {
   });
 });
 
-all("[data-platform]").forEach(button => {
+function configureDownload(button) {
   const platform = button.dataset.platform;
   const url = window.unlockMacDownloads?.[platform]?.trim();
   if (!url) {
     button.setAttribute("aria-haspopup", "dialog");
     button.onclick = event => {
       event.preventDefault();
-      openPanel(guide);
+      openPanel($("#guide"));
     };
     return;
   }
   const mac = platform === "mac";
-  const testFlight = /^https:\/\/testflight\.apple\.com\//i.test(url);
-  const channel = testFlight ? "TestFlight" : "App Store";
+  const channel = /^https:\/\/testflight\.apple\.com\//i.test(url) ? "TestFlight" : "App Store";
   button.href = url;
-  button.querySelector("strong").textContent = mac ? "下载 Mac 版" : "获取 iPhone 版";
-  button.querySelector("small").textContent = mac ? "macOS 14+ · DMG" : "iOS 18+ · " + channel;
+  button.querySelector("strong").textContent = mac ? translate("下载 Mac 版", "Download for Mac") : translate("获取 iPhone 版", "iPhone");
+  button.querySelector("small").textContent = mac ? translate(".dmg", "") : channel;
   const link = document.createElement("a");
   link.href = url;
-  link.textContent = mac ? "下载 DMG" : "在 " + channel + " 中打开";
-  const instructions = mac ? "，打开后将 UnlockMac 拖入「应用程序」。" : "，在 iPhone 上安装 UnlockMac。";
+  if (mac) {
+    button.download = "";
+    link.download = "";
+  }
+  link.textContent = mac ? translate("下载 DMG", "Download the DMG") : translate("在 " + channel + " 中打开", "Open in " + channel);
+  const instructions = mac ? translate("，打开后将 UnlockMac 拖入「应用程序」。", ", open it and drag UnlockMac to Applications.")
+                           : translate("，在 iPhone 上安装 UnlockMac。", " to install UnlockMac on your iPhone.");
   $('[data-instructions="' + platform + '"]').replaceChildren(link, instructions);
-});
+}
+
+// Keep the original Chinese values so switching languages needs no page reload.
+const translations = [];
+function registerTranslations(attribute, property) {
+  all("[" + attribute + "]").forEach(node => {
+    const zh = property ? node[property] : node.getAttribute("aria-label");
+    const en = node.getAttribute(attribute);
+    translations.push(() => {
+      if (property) node[property] = translate(zh, en);
+      else node.setAttribute("aria-label", translate(zh, en));
+    });
+  });
+}
+registerTranslations("data-en", "textContent");
+registerTranslations("data-description-en", "content");
+registerTranslations("data-alt-en", "alt");
+registerTranslations("data-label-en");
+
+const languageButton = $(".language-switch");
+function applyLanguage() {
+  document.documentElement.lang = language;
+  translations.forEach(update => update());
+  languageButton.lang = translate("en", "zh-CN");
+  languageButton.textContent = translate("EN", "中文");
+  languageButton.setAttribute("aria-label", translate("Switch to English", "切换到简体中文"));
+  all("[data-platform]").forEach(configureDownload);
+  applyTheme();
+}
+
+languageButton.onclick = () => {
+  language = translate("en", "zh-CN");
+  try { localStorage.setItem("unlockmac-language", language); } catch {}
+  applyLanguage();
+};
+applyLanguage();
