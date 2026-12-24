@@ -4,6 +4,19 @@
 const macReleases = [
   {
     version: "1.1.8",
+    build: 58,
+    date: "2026-12-24",
+    notes: [
+      ["首次配对时，用 iPhone 扫码，再在系统弹窗里选择这台 Mac。",
+       "When pairing for the first time, scan the QR code with your iPhone, then select your Mac in the system prompt."],
+      ["已经配对？更新后会尝试沿用原来的配对。如果 iPhone 提示授权，点「授权连接 Mac」即可。",
+       "Already paired? UnlockMac tries to keep your pairing after the update. If your iPhone asks for permission, allow it to connect to your Mac."],
+      ["改善了 iPhone 在后台重新连接 Mac 的稳定性。",
+       "Your iPhone reconnects to your Mac more reliably in the background."]
+    ]
+  },
+  {
+    version: "1.1.8",
     build: 55,
     date: "2026-12-24",
     notes: [
