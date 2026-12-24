@@ -102,6 +102,7 @@ const languageButton = $(".language-switch");
 function applyLanguage() {
   document.documentElement.lang = language;
   translations.forEach(update => update());
+  all("[data-page]").forEach(a => a.href = "./" + a.dataset.page + ".html?lang=" + language);
   languageButton.lang = translate("en", "zh-CN");
   languageButton.textContent = translate("EN", "中文");
   languageButton.setAttribute("aria-label", translate("Switch to English", "切换到简体中文"));

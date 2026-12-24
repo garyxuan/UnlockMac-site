@@ -259,3 +259,7 @@ section a {font-weight:550;color:var(--ink);text-decoration:underline;text-under
   nav {gap:10px}
   html:lang(en) .get strong {font-size:12px}
 }
+
+footer.wrap { flex-wrap:wrap; column-gap:16px; padding-block:12px }
+footer a.text-button { font-size:13px; color:var(--muted);text-decoration:none }
+@media(max-width:560px){footer.wrap > span {width:100%}}
