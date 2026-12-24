@@ -7,9 +7,9 @@
   <meta name="description" data-description-en="Pair your iPhone and Mac over Bluetooth. Lock your Mac as you walk away, then wake it or unlock it when you return." content="带着 iPhone 离开，Mac 自动锁屏。回到桌前，你可以让 Mac 亮屏或直接解锁，手机留在口袋里就好。">
   <title data-en="UnlockMac · Lock and unlock your Mac with your iPhone">UnlockMac · 解锁 Mac，不用掏手机</title>
   <link rel="icon" href="./assets/icon.png" type="image/png">
-  <link rel="stylesheet" href="./site.css?v=55">
-  <script src="./downloads.js?v=46" defer></script>
-  <script src="./site.js?v=55" defer></script>
+  <link rel="stylesheet" href="./site.css?v=1.1.8-55">
+  <script src="./downloads.js?v=1.1.8-55" defer></script>
+  <script src="./site.js?v=1.1.8-55" defer></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -55,24 +55,18 @@
           <strong data-en="iPhone">iPhone 版</strong><small data-en="Coming soon">即将上线</small>
         </a>
       </div>
+      <button class="release-link" data-panel="releases" aria-haspopup="dialog" hidden>
+        <span class="release-version" lang="en"></span><span aria-hidden="true">·</span>
+        <span data-en="Release notes">更新日志</span><svg aria-hidden="true"><use href="#arrow"/></svg>
+      </button>
     </div>
 
     <figure class="showcase" aria-label="UnlockMac 两端应用截图" data-label-en="UnlockMac on Mac and iPhone">
       <div class="devices">
-        <div class="computer">
-          <div class="lid">
-            <div class="desktop">
-              <div class="window">
-                <div class="titlebar" aria-hidden="true"><i></i>UnlockMac</div>
-                <img class="light-only" loading="lazy" src="./assets/mac-light.png?v=40" data-src-en="./assets/mac-light-en.png?v=40" width="1544" height="604" data-alt-en="Paired iPhone and Auto Unlock settings on Mac" alt="Mac 端配对与自动解锁设置">
-                <img class="dark-only" loading="lazy" src="./assets/mac-dark.png?v=40" data-src-en="./assets/mac-dark-en.png?v=40" width="1544" height="604" data-alt-en="Paired iPhone and Auto Unlock settings on Mac" alt="Mac 端配对与自动解锁设置">
-              </div>
-            </div>
-          </div>
-          <div class="base"></div>
-        </div>
-        <img class="handset light-only" loading="lazy" src="./assets/iphone-light.png?v=40" data-src-en="./assets/iphone-light-en.png?v=40" width="1350" height="2760" data-alt-en="Connected Mac on iPhone, with controls to lock the Mac or wake its display" alt="iPhone 上已连接的 Mac，可查看锁屏和亮屏设置，手动锁定 Mac 或唤醒显示器">
-        <img class="handset dark-only" loading="lazy" src="./assets/iphone-dark.png?v=40" data-src-en="./assets/iphone-dark-en.png?v=40" width="1350" height="2760" data-alt-en="Connected Mac on iPhone, with controls to lock the Mac or wake its display" alt="iPhone 上已连接的 Mac，可查看锁屏和亮屏设置，手动锁定 Mac 或唤醒显示器">
+        <!-- MacBook Pro frame by Apple Design Resources via jamesjingyi/mockup-device-frames. -->
+        <img class="computer" src="./assets/mac-menu.png?v=1.1.8-55" width="1902" height="1148" data-alt-en="UnlockMac menu on a MacBook Pro, shown in Chinese. Walk-away lock and Auto Unlock are on. The Mac locks after 20 seconds without a connection." alt="MacBook Pro 上展开的 UnlockMac 菜单，已开启步行离开时锁屏和自动解锁，失联 20 秒后锁屏。">
+        <img class="handset light-only" loading="lazy" src="./assets/iphone-light.png?v=1.1.8-55" data-src-en="./assets/iphone-light-en.png?v=1.1.8-55" width="1350" height="2760" data-alt-en="Connected Mac on iPhone, with controls to lock the Mac or wake its display" alt="iPhone 上已连接的 Mac，可查看锁屏和亮屏设置，手动锁定 Mac 或唤醒显示器">
+        <img class="handset dark-only" loading="lazy" src="./assets/iphone-dark.png?v=1.1.8-55" data-src-en="./assets/iphone-dark-en.png?v=1.1.8-55" width="1350" height="2760" data-alt-en="Connected Mac on iPhone, with controls to lock the Mac or wake its display" alt="iPhone 上已连接的 Mac，可查看锁屏和亮屏设置，手动锁定 Mac 或唤醒显示器">
       </div>
     </figure>
   </main>
@@ -83,6 +77,12 @@
     <a class="text-button" data-page="privacy" data-en="Privacy Policy" href="./privacy.html">隐私政策</a>
     <button class="text-button" data-panel="privacy" aria-haspopup="dialog"><span data-en="Privacy &amp; security">安全与隐私</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
   </footer>
+
+  <dialog id="releases" aria-labelledby="releases-heading" class="sheet">
+    <h2 tabindex="-1" autofocus id="releases-heading" data-en="Release notes">更新日志</h2>
+    <button class="round dismiss" aria-label="关闭" data-label-en="Close"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <div class="release-list"></div>
+  </dialog>
 
   <dialog id="guide" aria-labelledby="guide-heading" class="sheet">
     <h2 tabindex="-1" autofocus id="guide-heading" data-en="Setup guide">安装指南</h2>

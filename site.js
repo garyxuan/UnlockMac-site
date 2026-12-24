@@ -80,6 +80,31 @@ function configureDownload(button) {
   $('[data-instructions="' + platform + '"]').replaceChildren(link, instructions);
 }
 
+function renderReleases() {
+  const releases = window.unlockMacDownloads?.releases;
+  if (!releases?.length) return;
+  const label = item => "Mac " + item.version + " (" + item.build + ")";
+  $(".release-version").textContent = label(releases[0]);
+  $(".release-link").hidden = false;
+  const dates = new Intl.DateTimeFormat(language, {dateStyle: "long", timeZone: "UTC"});
+  $(".release-list").replaceChildren(...releases.map(release => {
+    const section = document.createElement("section");
+    const heading = document.createElement("h3");
+    const date = document.createElement("time");
+    date.dateTime = release.date;
+    date.textContent = dates.format(new Date(release.date));
+    heading.append(label(release), date);
+    const notes = document.createElement("ul");
+    for (const [zh, en] of release.notes) {
+      const item = document.createElement("li");
+      item.textContent = translate(zh, en);
+      notes.append(item);
+    }
+    section.append(heading, notes);
+    return section;
+  }));
+}
+
 // Keep the original Chinese values so switching languages needs no page reload.
 const translations = [];
 function registerTranslations(attribute, property) {
@@ -107,6 +132,7 @@ function applyLanguage() {
   languageButton.textContent = translate("EN", "中文");
   languageButton.setAttribute("aria-label", translate("Switch to English", "切换到简体中文"));
   all("[data-platform]").forEach(configureDownload);
+  renderReleases();
   applyTheme();
 }
 
