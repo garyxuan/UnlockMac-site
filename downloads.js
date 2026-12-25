@@ -3,6 +3,12 @@
 // Newest release first. Keep older entries and their files at the original URLs.
 const macReleases = [
   {
+    version: "1.1.9",
+    build: 59,
+    date: "2026-12-25",
+    notes: [["1.支持iPhone解锁自动解锁Mac", "1. Supports automatically unlocking a Mac when an iPhone is unlocked"], ["2.优化触发距离判定", "2. Optimized detection of trigger distance"]]
+  },
+  {
     version: "1.1.8",
     build: 58,
     date: "2026-12-24",

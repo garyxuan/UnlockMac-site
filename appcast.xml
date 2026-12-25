@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><!-- sparkle-sign-warning:
+IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+  <channel>
+    <title>UnlockMac</title>
+    <sparkle:bundleIdentifier>com.garyxuan.UnlockMac.mac</sparkle:bundleIdentifier>
+    <item>
+      <title>UnlockMac 1.1.9 (59)</title>
+      <sparkle:version>59</sparkle:version>
+      <sparkle:shortVersionString>1.1.9</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description xml:lang="en" sparkle:format="plain-text">1. 1. Supports automatically unlocking a Mac when an iPhone is unlocked
+
+2. 2. Optimized detection of trigger distance</description>
+      <description xml:lang="zh-Hans" sparkle:format="plain-text">1. 1.支持iPhone解锁自动解锁Mac
+
+2. 2.优化触发距离判定</description>
+      <enclosure url="https://garyxuan.github.io/UnlockMac-site/downloads/UnlockMac-1.1.9-59.dmg" length="3701760" type="application/octet-stream" sparkle:edSignature="fEy0eILy5/biJx/Sx5Pb4McP/Ht7Kp41uRHYJm4P4UdaBEdZ6zDmDveVWow3dMIVb6/mcCKFy2IeSvqAhFqLAg=="></enclosure>
+    </item>
+  </channel>
+</rss><!-- sparkle-signatures:
+edSignature: p/TOL50+I+3mFljCG5lqreI8zAR3PYTG+dq2NSIqVD6behVCsk/fUk5q/ZCl0F5//8ifacVTt8eMs6zHbG0QDQ==
+length: 1388
+-->
