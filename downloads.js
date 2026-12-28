@@ -3,6 +3,12 @@
 // Newest release first. Keep older entries and their files at the original URLs.
 const macReleases = [
   {
+    version: "1.1.11",
+    build: 61,
+    date: "2026-12-28",
+    notes: [["当 Mac 无法连接更新服务器时，UnlockMac 会自动换用备用地址再试一次。", "If your Mac can’t reach the update server, UnlockMac now tries a second download location automatically."], ["如果仍无法检查更新，手动检查时会显示具体的网络错误。", "If both attempts fail, Check for Updates now shows the network error."]]
+  },
+  {
     version: "1.1.10",
     build: 60,
     date: "2026-12-28",
