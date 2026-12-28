@@ -89,7 +89,6 @@ h1 {
 }
 h1 span:last-child {color:var(--secondary)}
 html:lang(en) h1 {font-size:clamp(46px,5.5vw,80px)}
-.get small:empty {display:none}
 .release-link:not([hidden]) {
   display:inline-flex;align-items:center;gap:7px;min-height:44px;
   font-size:13px;line-height:1.4;color:var(--muted);
@@ -105,14 +104,18 @@ html:lang(en) h1 {font-size:clamp(46px,5.5vw,80px)}
 html:lang(zh) .intro p span {display:block}
 .downloads {gap:12px;width:min(100% - 26px,418px)}
 .get {
-  flex:1;justify-content:center;gap:9px;min-height:52px;
+  container-type:inline-size;
+  --gap:clamp(2px,7cqi - 8px,6px);
+  flex:1;overflow:hidden;justify-content:center;min-height:52px;
   border:1px solid var(--edge);border-radius:100px;white-space:nowrap;
 }
 .primary {background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.get strong {font-size:16px;letter-spacing:-.02em;font-weight:550}
-.get small {font-size:12px;opacity:.76}
-.get svg {width:25px;height:25px;flex:none;stroke-width:1.8}
-.get[data-platform="iphone"] svg {margin-right:-4px}
+.get strong {font-size:clamp(11px,7.4cqi,15px);letter-spacing:-.02em;font-weight:550}
+.get svg {width:11cqi;height:11cqi;flex:none;stroke-width:1.8;margin-right:var(--gap)}
+.get[data-platform="iphone"] svg {margin-right:calc(var(--gap) - 4px)}
+.channel {display:grid;grid-template-columns:0fr;opacity:0;transform:translateX(6px)}
+.channel small {min-width:0;text-indent:var(--gap);font-size:clamp(9px,5.5cqi,11px)}
+.get:is(:focus-visible,[aria-haspopup]) .channel {grid-template-columns:1fr;opacity:.76;transform:none}
 .showcase {position:relative;container-type:inline-size}
 .devices {position:relative;aspect-ratio:1.62;margin-right:1.5%}
 .devices::before {
@@ -150,12 +153,19 @@ section p {font-size:14px;color:var(--muted);line-height:1.75}
 section p+p {margin-top:6px}
 section a {font-weight:550;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 @media(hover:hover) {
+  .get:hover .channel {grid-template-columns:1fr;opacity:.76;transform:none}
   .text-button:hover {text-decoration:underline;text-underline-offset:5px}
   .get:hover,.round:hover {filter:brightness(.93);background-color:var(--soft)}
   .primary:hover {background-color:var(--accent);opacity:.86}
 }
 @media(prefers-reduced-motion:no-preference) {
-  .get,.round {transition:transform .18s ease}
+  .channel {
+    --slide:.34s ease-in-out;
+    transition:grid-template-columns var(--slide),transform var(--slide),opacity var(--fade,.1s ease-out);
+  }
+  .get:is(:hover,:focus-visible) .channel {--slide:.34s cubic-bezier(.22,.75,.25,1);--fade:.2s ease .08s}
+  .get {transition:transform .18s ease,background-color .2s ease,opacity .2s ease,filter .2s ease}
+  .round {transition:transform .18s ease}
   .get:active,.round:active {transform:scale(.97)}
 }
 @media(max-width:1180px) {
@@ -163,17 +173,11 @@ section a {font-weight:550;color:var(--ink);text-decoration:underline;text-under
   .hero {grid-template-columns:43fr 57fr}
   h1 {font-size:6.45vw}
   html:lang(en) h1 {font-size:6.15vw}
-  html:lang(en) .get strong {font-size:14px}
-  .get {gap:6px;min-height:48px}
+  .get {min-height:48px}
   .downloads {gap:9px}
-  .get strong {font-size:15px}
-  .get svg {width:23px;height:23px}
 }
 @media(min-width:841px) and (max-width:960px) {
   .hero {grid-template-columns:45fr 55fr}
-  .get {gap:5px}
-  .get small {font-size:11px}
-  .get svg {width:21px;height:21px}
 }
 @media(max-width:840px) {
   .wrap {width:min(90%,650px)}
@@ -200,27 +204,17 @@ section a {font-weight:550;color:var(--ink);text-decoration:underline;text-under
   .brand {font-size:20px;gap:6px}
   nav {gap:13px}
   .brand img {width:33px;height:33px}
-  .get {gap:5px}
-  .get strong {font-size:14px}
-  .get small {font-size:11px}
   footer {font-size:12px}
   dialog {padding:23px}
   h2 {font-size:21px;margin-bottom:20px}
 }
-@media(max-width:460px), (min-width:841px) and (max-width:1030px) {
-  html:lang(zh) .get small {display:none}
-}
 @media(max-width:372px) {
   .downloads {gap:7px}
-  .get {gap:3px;min-height:44px}
-  .get svg {width:20px;height:20px}
-  .get strong {font-size:13px}
-  .get small {font-size:10px}
+  .get {min-height:44px}
   .brand {font-size:18px}
   .brand img {width:28px;height:28px}
   .round {width:33px;height:33px}
   nav {gap:10px}
-  html:lang(en) .get strong {font-size:12px}
 }
 
 footer.wrap { flex-wrap:wrap; column-gap:16px; padding-block:12px }

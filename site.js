@@ -79,7 +79,7 @@ function configureDownload(button) {
   const channel = /^https:\/\/testflight\.apple\.com\//i.test(url) ? "TestFlight" : "App Store";
   button.href = url;
   button.querySelector("strong").textContent = mac ? translate("下载 Mac 版", "Download for Mac") : translate("获取 iPhone 版", "iPhone");
-  button.querySelector("small").textContent = mac ? translate(".dmg", "") : channel;
+  button.querySelector("small").textContent = mac ? ".dmg" : channel;
   const link = document.createElement("a");
   link.href = url;
   if (mac) {
