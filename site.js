@@ -97,7 +97,7 @@ function renderReleases() {
     const notes = document.createElement("ul");
     for (const [zh, en] of release.notes) {
       const item = document.createElement("li");
-      item.textContent = translate(zh, en);
+      item.textContent = translate(zh, en).replace(/^\d+\.(?!\d)\s*/, "");
       notes.append(item);
     }
     section.append(heading, notes);
