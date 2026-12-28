@@ -5,20 +5,20 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <title>UnlockMac</title>
     <sparkle:bundleIdentifier>com.garyxuan.UnlockMac.mac</sparkle:bundleIdentifier>
     <item>
-      <title>UnlockMac 1.1.9 (59)</title>
-      <sparkle:version>59</sparkle:version>
-      <sparkle:shortVersionString>1.1.9</sparkle:shortVersionString>
+      <title>UnlockMac 1.1.10 (60)</title>
+      <sparkle:version>60</sparkle:version>
+      <sparkle:shortVersionString>1.1.10</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <description xml:lang="en" sparkle:format="plain-text">1. 1. Supports automatically unlocking a Mac when an iPhone is unlocked
+      <description xml:lang="en" sparkle:format="plain-text">1. Check for Updates in the Mac menu bar now checks both apps when your paired iPhone is running UnlockMac 1.1.9 or later.
 
-2. 2. Optimized detection of trigger distance</description>
-      <description xml:lang="zh-Hans" sparkle:format="plain-text">1. 1.支持iPhone解锁自动解锁Mac
+2. When an iPhone update is available, scan the QR code in the update window with your iPhone camera to open the App Store.</description>
+      <description xml:lang="zh-Hans" sparkle:format="plain-text">1. 在 Mac 菜单栏点「检查更新…」，可以同时检查 Mac 和配对 iPhone 上的 UnlockMac。手机端需升级至 1.1.9 或更高版本。
 
-2. 2.优化触发距离判定</description>
-      <enclosure url="https://garyxuan.github.io/UnlockMac-site/downloads/UnlockMac-1.1.9-59.dmg" length="3701760" type="application/octet-stream" sparkle:edSignature="fEy0eILy5/biJx/Sx5Pb4McP/Ht7Kp41uRHYJm4P4UdaBEdZ6zDmDveVWow3dMIVb6/mcCKFy2IeSvqAhFqLAg=="></enclosure>
+2. 手机端有新版本时，用 iPhone 相机扫描更新窗口中的二维码，即可前往 App Store。</description>
+      <enclosure url="https://garyxuan.github.io/UnlockMac-site/downloads/UnlockMac-1.1.10-60.dmg" length="3767808" type="application/octet-stream" sparkle:edSignature="nfn9PHiGx7djxNas0ZpocaALDG7c5JUg+4Ll8hFNh8xBBQw9RiZzTLUEpmBu6uLD9CRojvqLHzVuxAuQpCh+CQ=="></enclosure>
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: p/TOL50+I+3mFljCG5lqreI8zAR3PYTG+dq2NSIqVD6behVCsk/fUk5q/ZCl0F5//8ifacVTt8eMs6zHbG0QDQ==
-length: 1388
+edSignature: Hgr5PYITTf2+urbBRNyFA3Tin9QhH9yW3Op/43yJ0qXnm+K89sSmLO/dx4eHQ1QDn1r725+YMgsmsPvqiApNAw==
+length: 1713
 -->

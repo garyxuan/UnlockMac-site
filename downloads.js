@@ -3,6 +3,12 @@
 // Newest release first. Keep older entries and their files at the original URLs.
 const macReleases = [
   {
+    version: "1.1.10",
+    build: 60,
+    date: "2026-12-28",
+    notes: [["在 Mac 菜单栏点「检查更新…」，可以同时检查 Mac 和配对 iPhone 上的 UnlockMac。手机端需升级至 1.1.9 或更高版本。", "Check for Updates in the Mac menu bar now checks both apps when your paired iPhone is running UnlockMac 1.1.9 or later."], ["手机端有新版本时，用 iPhone 相机扫描更新窗口中的二维码，即可前往 App Store。", "When an iPhone update is available, scan the QR code in the update window with your iPhone camera to open the App Store."]]
+  },
+  {
     version: "1.1.9",
     build: 59,
     date: "2026-12-25",
