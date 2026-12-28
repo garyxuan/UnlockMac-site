@@ -15,10 +15,10 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
       <description xml:lang="zh-Hans" sparkle:format="plain-text">1. 当 Mac 无法连接更新服务器时，UnlockMac 会自动换用备用地址再试一次。
 
 2. 如果仍无法检查更新，手动检查时会显示具体的网络错误。</description>
-      <enclosure url="downloads/UnlockMac-1.1.11-61-signed.dmg" length="3783545" type="application/octet-stream" sparkle:edSignature="2Qto2ys1pGKWMR24Olvg+TUqgvacVeh7Qp6Lc5zHG800TpspE/uApN1dV5cbQm1wqSnYe4p8RxoP594CxtyDBA=="></enclosure>
+      <enclosure url="downloads/UnlockMac-1.1.11-61-notarized.dmg" length="3785466" type="application/octet-stream" sparkle:edSignature="F87kukjbNgpXMAvfYnx1RvTbr8o8Mzr9YKk/UmXvSMIMvjSEBIh++gKer2x1rkbP2pyXP8ltUCucET1Lp1QxDw=="></enclosure>
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: OpUX6CyEOBxjAyDFwaNqZHzyaeUrnJ+Lnri44iWdpJUAn5ztYS7diST2Utx+osTQLqm8md8+hhwAgcuFZerhDQ==
-length: 1531
+edSignature: yy18iNqMNav85bNHpEmHujF0/e585v/B7p30N7iDTebHPltdoArQFY42mEy4bkHu4S7Lp4oJGz4966gBxIAdCg==
+length: 1534
 -->
