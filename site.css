@@ -226,3 +226,60 @@ section a {font-weight:550;color:var(--ink);text-decoration:underline;text-under
 footer.wrap { flex-wrap:wrap; column-gap:16px; padding-block:12px }
 footer a.text-button { font-size:13px; color:var(--muted);text-decoration:none }
 @media(max-width:560px){footer.wrap > span {width:100%}}
+
+#guide {width:min(564px,94vw);padding:0 32px 28px;scrollbar-width:thin}
+.guide-title {
+  position:sticky;top:0;z-index:2;background:var(--surface);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;padding:20px 0 14px;
+}
+#guide h2 {margin:0}
+#guide .dismiss {position:static;flex:none;margin-right:-8px}
+#guide h3 {font-size:17px;margin-bottom:10px}
+#guide p {text-wrap:pretty}
+#guide .zh-only {display:block;color:var(--muted);margin-top:6px;font-size:13px}
+html:lang(en) #guide .zh-only {display:none}
+.steps {list-style:none;counter-reset:step;padding:0;margin:12px 0}
+.steps li {position:relative;counter-increment:step;padding-inline-start:34px}
+.steps li+li {margin-top:10px}
+.steps li:before {content:counter(step);display:grid;place-items:center;width:23px;height:23px;border-radius:50%;font:600 13px system-ui;color:var(--muted);background:var(--soft);position:absolute;left:0;top:1px}
+.steps li:not(:last-child):after {content:"";position:absolute;left:11px;top:28px;bottom:-7px;border-left:1px solid var(--edge)}
+#guide .where {font-size:13px;padding-left:34px}
+.blocked {border:1px solid var(--line);border-radius:14px;margin-top:15px;--blue:#065ebc}
+[data-theme=dark] .blocked {--blue:#79bdff}
+.blocked summary {display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:12px 15px;list-style:none;font-size:14px;font-weight:600;color:var(--blue)}
+.blocked summary:focus-visible {outline:2px solid var(--blue);border-radius:12px}
+.blocked summary::-webkit-details-marker {display:none}
+.blocked summary:after {content:"";width:7px;height:7px;transform:rotate(45deg);border:solid currentColor;border-width:0 1.6px 1.6px 0;margin:0 3px 3px 12px}
+.blocked[open] summary:after {transform:rotate(225deg);margin-top:6px}
+.fix {padding:0 15px 15px}
+.fix h4 {font-size:15px;margin:4px 0}
+.fix p+h4 {margin-top:15px;padding-top:14px;border-top:1px solid var(--line)}
+.route,.route span,.links {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.route {margin-top:8px}
+.route i {font-style:normal;color:var(--secondary)}
+.route span {font-size:13px;gap:6px;background:var(--soft);padding:6px 9px;border-radius:9px}
+.route b {font-weight:550}
+.route svg {width:21px;height:21px;padding:2px;background:#73737c;stroke:white;border-radius:6px}
+.route span:last-child svg {background:#0075e8}
+.links {gap:18px;margin-top:10px}
+.links a {font-size:13px;color:var(--blue);text-decoration:none}
+.links a:hover {text-decoration:underline}
+.install-link {display:inline-flex;margin-inline-start:14px;font-size:13px;min-height:44px;align-items:center;color:var(--muted);gap:4px}
+.install-link:hover {text-decoration:underline;text-underline-offset:4px}
+@media (max-width:540px) {
+ #guide {padding:0 17px 21px}
+ .guide-title {padding:10px 0}
+ .fix {padding:0 11px 12px}
+ .route {gap:5px}
+ .route span {padding:5px 6px;gap:4px}
+ .steps li,#guide .where {padding-left:30px}
+ .install-link {margin-inline-start:6px}
+}
+@media(max-width:375px) {
+  .route {align-items:flex-start;flex-direction:column}
+  .route i {display:none}
+}
+@media(max-width:450px) {
+  html:lang(en) .route {align-items:flex-start;flex-direction:column}
+  html:lang(en) .route i {display:none}
+}
