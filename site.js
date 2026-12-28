@@ -52,18 +52,6 @@ all("dialog").forEach(dialog => {
   });
 });
 
-const guide = $("#guide");
-const blocked = guide.querySelector(".blocked");
-blocked.addEventListener("toggle", () => {
-  if (!guide.open || !blocked.open) return;
-  const panel = guide.getBoundingClientRect();
-  const help = blocked.getBoundingClientRect();
-  if (help.bottom > panel.bottom) {
-    guide.scrollTop += help.top - panel.top - guide.querySelector(".guide-title").offsetHeight - 4;
-  }
-});
-guide.addEventListener("close", () => { blocked.open = false; });
-
 function configureDownload(button) {
   const platform = button.dataset.platform;
   const url = window.unlockMacDownloads?.[platform]?.trim();

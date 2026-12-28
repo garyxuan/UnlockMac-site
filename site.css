@@ -89,12 +89,14 @@ h1 {
 }
 h1 span:last-child {color:var(--secondary)}
 html:lang(en) h1 {font-size:clamp(46px,5.5vw,80px)}
-.release-link:not([hidden]) {
+.download-info {display:flex;align-items:center;flex-wrap:wrap;column-gap:20px}
+.download-info button:not([hidden]) {
   display:inline-flex;align-items:center;gap:7px;min-height:44px;
   font-size:13px;line-height:1.4;color:var(--muted);
 }
+.notary-link svg {width:16px;height:16px;stroke-width:1.9}
 .release-link svg {width:13px;height:13px;margin-left:-4px}
-.release-link:hover span[data-en] {text-decoration:underline;text-underline-offset:4px}
+.download-info button:hover span[data-en] {text-decoration:underline;text-underline-offset:4px}
 .release-list h3 {flex-wrap:wrap;justify-content:space-between;margin-bottom:13px}
 .release-list time {color:var(--secondary);font-weight:400;font-size:13px}
 .release-list ul {margin:0;padding-inline-start:1.15em;color:var(--muted);font-size:14px;line-height:1.65}
@@ -183,6 +185,7 @@ section a {font-weight:550;color:var(--ink);text-decoration:underline;text-under
   .wrap {width:min(90%,650px)}
   .hero {display:flex;flex-direction:column;justify-content:center;padding:35px 0 56px;gap:50px}
   .intro {width:100%;text-align:center}
+  .download-info {justify-content:center;column-gap:14px}
   h1 {font-size:clamp(43px,9.7vw,66px);padding-inline-start:.43em}
   html:lang(en) h1 {font-size:clamp(38px,11.6vw,74px);padding-inline-start:0}
   .intro p {margin:15px auto 25px;max-width:min(100%,420px);text-wrap:balance}
@@ -208,6 +211,10 @@ section a {font-weight:550;color:var(--ink);text-decoration:underline;text-under
   dialog {padding:23px}
   h2 {font-size:21px;margin-bottom:20px}
 }
+@media(max-width:400px) {
+  .download-info {column-gap:10px}
+  .download-info button:not([hidden]) {font-size:12px;gap:5px}
+}
 @media(max-width:372px) {
   .downloads {gap:7px}
   .get {min-height:44px}
@@ -230,50 +237,21 @@ footer a.text-button { font-size:13px; color:var(--muted);text-decoration:none }
 #guide .dismiss {position:static;flex:none;margin-right:-8px}
 #guide h3 {font-size:17px;margin-bottom:10px}
 #guide p {text-wrap:pretty}
-#guide .zh-only {display:block;color:var(--muted);margin-top:6px;font-size:13px}
-html:lang(en) #guide .zh-only {display:none}
 .steps {list-style:none;counter-reset:step;padding:0;margin:12px 0}
 .steps li {position:relative;counter-increment:step;padding-inline-start:34px}
 .steps li+li {margin-top:10px}
 .steps li:before {content:counter(step);display:grid;place-items:center;width:23px;height:23px;border-radius:50%;font:600 13px system-ui;color:var(--muted);background:var(--soft);position:absolute;left:0;top:1px}
 .steps li:not(:last-child):after {content:"";position:absolute;left:11px;top:28px;bottom:-7px;border-left:1px solid var(--edge)}
-#guide .where {font-size:13px;padding-left:34px}
-.blocked {border:1px solid var(--line);border-radius:14px;margin-top:15px;--blue:#065ebc}
-[data-theme=dark] .blocked {--blue:#79bdff}
-.blocked summary {display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:12px 15px;list-style:none;font-size:14px;font-weight:600;color:var(--blue)}
-.blocked summary:focus-visible {outline:2px solid var(--blue);border-radius:12px}
-.blocked summary::-webkit-details-marker {display:none}
-.blocked summary:after {content:"";width:7px;height:7px;transform:rotate(45deg);border:solid currentColor;border-width:0 1.6px 1.6px 0;margin:0 3px 3px 12px}
-.blocked[open] summary:after {transform:rotate(225deg);margin-top:6px}
-.fix {padding:0 15px 15px}
-.fix h4 {font-size:15px;margin:4px 0}
-.fix p+h4 {margin-top:15px;padding-top:14px;border-top:1px solid var(--line)}
-.route,.route span,.links {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.route {margin-top:8px}
-.route i {font-style:normal;color:var(--secondary)}
-.route span {font-size:13px;gap:6px;background:var(--soft);padding:6px 9px;border-radius:9px}
-.route b {font-weight:550}
-.route svg {width:21px;height:21px;padding:2px;background:#73737c;stroke:white;border-radius:6px}
-.route span:last-child svg {background:#0075e8}
-.links {gap:18px;margin-top:10px}
-.links a {font-size:13px;color:var(--blue);text-decoration:none}
-.links a:hover {text-decoration:underline}
-.install-link {display:inline-flex;margin-inline-start:14px;font-size:13px;min-height:44px;align-items:center;color:var(--muted);gap:4px}
-.install-link:hover {text-decoration:underline;text-underline-offset:4px}
-@media (max-width:540px) {
- #guide {padding:0 17px 21px}
- .guide-title {padding:10px 0}
- .fix {padding:0 11px 12px}
- .route {gap:5px}
- .route span {padding:5px 6px;gap:4px}
- .steps li,#guide .where {padding-left:30px}
- .install-link {margin-inline-start:6px}
+#guide .install-help {
+  display:inline-flex;align-items:center;gap:3px;padding:6px 0;margin-inline-start:34px;
+  font-size:14px;color:#065ebc;text-decoration:none;
 }
-@media(max-width:375px) {
-  .route {align-items:flex-start;flex-direction:column}
-  .route i {display:none}
-}
-@media(max-width:450px) {
-  html:lang(en) .route {align-items:flex-start;flex-direction:column}
-  html:lang(en) .route i {display:none}
+[data-theme=dark] #guide .install-help {color:#79bdff}
+#guide .install-help:hover span {text-decoration:underline}
+.install-help svg {width:14px;height:14px}
+@media(max-width:540px) {
+  #guide {padding:0 17px 21px}
+  .guide-title {padding:10px 0}
+  .steps li {padding-inline-start:30px}
+  #guide .install-help {margin-inline-start:30px}
 }
