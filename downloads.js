@@ -3,6 +3,12 @@
 // Newest release first. Keep older entries and their files at the original URLs.
 const macReleases = [
   {
+    version: "1.2.0",
+    build: 62,
+    date: "2026-12-29",
+    notes: [["新增起身提醒。在 Mac 上记下一件事，带着 iPhone 起身走开时就会收到提醒，点「完成」即可勾掉。", "Set a reminder on your Mac and get it on your iPhone when you walk away. Tap Done to check it off."], ["步行离开时，iPhone 可以通知你 Mac 是否已锁定。回来自动解锁后，如需重新锁定，可长按解锁通知，点「立即锁定」。需开启「从手机锁定 Mac」。", "Get notified on your iPhone when your Mac locks as you walk away. After an automatic unlock, touch and hold the notification and tap Lock Now to lock it again. This action requires remote locking to be enabled on your Mac."], ["即使你离开期间 Mac 曾解锁又重新锁定，回来时仍能识别配对的 iPhone 并尝试自动解锁。", "Your Mac can now recognize your return and try to unlock automatically even if it was unlocked and locked again while you were away."], ["通知与提醒需要两端都更新到 1.2.0。现在可以在 Mac 的设备信息中查看 iPhone 上的 UnlockMac 版本。", "Notifications and reminders require UnlockMac 1.2.0 on both devices. You can now see the iPhone app version in device details on your Mac."]]
+  },
+  {
     version: "1.1.11",
     build: 61,
     download: "./downloads/UnlockMac-1.1.11-61-notarized.dmg",

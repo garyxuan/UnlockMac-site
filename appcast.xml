@@ -5,20 +5,28 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <title>UnlockMac</title>
     <sparkle:bundleIdentifier>com.garyxuan.UnlockMac.mac</sparkle:bundleIdentifier>
     <item>
-      <title>UnlockMac 1.1.11 (61)</title>
-      <sparkle:version>61</sparkle:version>
-      <sparkle:shortVersionString>1.1.11</sparkle:shortVersionString>
+      <title>UnlockMac 1.2.0 (62)</title>
+      <sparkle:version>62</sparkle:version>
+      <sparkle:shortVersionString>1.2.0</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <description xml:lang="en" sparkle:format="plain-text">1. If your Mac can’t reach the update server, UnlockMac now tries a second download location automatically.
+      <description xml:lang="en" sparkle:format="plain-text">1. Set a reminder on your Mac and get it on your iPhone when you walk away. Tap Done to check it off.
 
-2. If both attempts fail, Check for Updates now shows the network error.</description>
-      <description xml:lang="zh-Hans" sparkle:format="plain-text">1. 当 Mac 无法连接更新服务器时，UnlockMac 会自动换用备用地址再试一次。
+2. Get notified on your iPhone when your Mac locks as you walk away. After an automatic unlock, touch and hold the notification and tap Lock Now to lock it again. This action requires remote locking to be enabled on your Mac.
 
-2. 如果仍无法检查更新，手动检查时会显示具体的网络错误。</description>
-      <enclosure url="downloads/UnlockMac-1.1.11-61-notarized.dmg" length="3785466" type="application/octet-stream" sparkle:edSignature="F87kukjbNgpXMAvfYnx1RvTbr8o8Mzr9YKk/UmXvSMIMvjSEBIh++gKer2x1rkbP2pyXP8ltUCucET1Lp1QxDw=="></enclosure>
+3. Your Mac can now recognize your return and try to unlock automatically even if it was unlocked and locked again while you were away.
+
+4. Notifications and reminders require UnlockMac 1.2.0 on both devices. You can now see the iPhone app version in device details on your Mac.</description>
+      <description xml:lang="zh-Hans" sparkle:format="plain-text">1. 新增起身提醒。在 Mac 上记下一件事，带着 iPhone 起身走开时就会收到提醒，点「完成」即可勾掉。
+
+2. 步行离开时，iPhone 可以通知你 Mac 是否已锁定。回来自动解锁后，如需重新锁定，可长按解锁通知，点「立即锁定」。需开启「从手机锁定 Mac」。
+
+3. 即使你离开期间 Mac 曾解锁又重新锁定，回来时仍能识别配对的 iPhone 并尝试自动解锁。
+
+4. 通知与提醒需要两端都更新到 1.2.0。现在可以在 Mac 的设备信息中查看 iPhone 上的 UnlockMac 版本。</description>
+      <enclosure url="downloads/UnlockMac-1.2.0-62.dmg" length="3913474" type="application/octet-stream" sparkle:edSignature="iGreld6ekW0VDnLthOc2vC49pdBuEoEEz7O4JgKNLvC+2SslIbiT73iiGBqPaAarx4OweCNDwYwA4ALU8o8aAg=="></enclosure>
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: yy18iNqMNav85bNHpEmHujF0/e585v/B7p30N7iDTebHPltdoArQFY42mEy4bkHu4S7Lp4oJGz4966gBxIAdCg==
-length: 1534
+edSignature: Z1pLYZT2vEAwc+gR50aA+Frlz9J2LxEZHOuVh4j4NOp9fCHqFaQYWvCOr1Kso1V1I6DaOHZpsKt133truJHuDQ==
+length: 2349
 -->
