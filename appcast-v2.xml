@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><!-- sparkle-sign-warning:
+IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+  <channel>
+    <title>UnlockMac</title>
+    <sparkle:bundleIdentifier>com.garyxuan.UnlockMac.mac</sparkle:bundleIdentifier>
+    <item>
+      <title>UnlockMac 1.2.1 (65)</title>
+      <sparkle:version>65</sparkle:version>
+      <sparkle:shortVersionString>1.2.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description xml:lang="en" sparkle:format="plain-text">1. Fixed a Bluetooth pairing issue affecting some Macs after scanning the QR code. Update the iPhone app to 1.2.1 as well.
+
+2. Improved reconnection and reminder sync after relaunch, and made switches easier to read in Dark Mode.</description>
+      <description xml:lang="zh-Hans" sparkle:format="plain-text">1. 修复了部分 Mac 在 iPhone 扫码后无法完成蓝牙配对的问题。建议同时更新 iPhone 版至 1.2.1。
+
+2. 改善了重启后的连接和提醒同步，让深色模式下的开关状态更清楚。</description>
+      <enclosure url="downloads/UnlockMac-1.2.1-65.zip" length="3922030" type="application/octet-stream" sparkle:edSignature="sH7rkWE4rlMmaYbAEN/Vod6izG1f2yvsBEmxCp5gSE/pfkDWc+VPOev5JD6ZXfOmv+RC9SCbBSUF937n+QAYBg=="></enclosure>
+    </item>
+  </channel>
+</rss><!-- sparkle-signatures:
+edSignature: GMua9XOahdSxNrKPtyZjrUQWheh/xXtApS84ioMNAutUW+t8VWhE8OhQqwJzR8wmtUMXj7JSwQm4eFSbMQycAQ==
+length: 1603
+-->

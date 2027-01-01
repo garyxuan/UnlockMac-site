@@ -3,6 +3,13 @@
 // Newest release first. Keep older entries and their files at the original URLs.
 const macReleases = [
   {
+    version: "1.2.1",
+    build: 65,
+    download: "./downloads/UnlockMac-1.2.1-65.zip",
+    date: "2027-01-01",
+    notes: [["使用 1.2.0 或更早版本？请退出旧版，下载并手动替换一次。此后可在菜单栏检查更新。", "Using 1.2.0 or earlier? Quit the app and replace it manually once. Future updates will be available from the menu bar."], ["修复了部分 Mac 在 iPhone 扫码后无法完成蓝牙配对的问题。建议同时更新 iPhone 版至 1.2.1。", "Fixed a Bluetooth pairing issue affecting some Macs after scanning the QR code. Update the iPhone app to 1.2.1 as well."], ["改善了重启后的连接和提醒同步，让深色模式下的开关状态更清楚。", "Improved reconnection and reminder sync after relaunch, and made switches easier to read in Dark Mode."]]
+  },
+  {
     version: "1.2.0",
     build: 62,
     date: "2026-12-29",

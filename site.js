@@ -64,18 +64,20 @@ function configureDownload(button) {
     return;
   }
   const mac = platform === "mac";
+  const zip = mac && url.endsWith(".zip");
   const channel = /^https:\/\/testflight\.apple\.com\//i.test(url) ? "TestFlight" : "App Store";
   button.href = url;
   button.querySelector("strong").textContent = mac ? translate("下载 Mac 版", "Download for Mac") : translate("获取 iPhone 版", "iPhone");
-  button.querySelector("small").textContent = mac ? ".dmg" : channel;
+  button.querySelector("small").textContent = mac ? (zip ? ".zip" : ".dmg") : channel;
   const link = document.createElement("a");
   link.href = url;
   if (mac) {
     button.download = "";
     link.download = "";
   }
-  link.textContent = mac ? translate("下载 DMG", "Download the DMG") : translate("在 " + channel + " 中打开", "Open in " + channel);
-  const instructions = mac ? translate("，打开后将 UnlockMac 拖入「应用程序」。", ", open it and drag UnlockMac to Applications.")
+  link.textContent = zip ? translate("下载 ZIP", "Download the ZIP") : mac ? translate("下载 DMG", "Download the DMG") : translate("在 " + channel + " 中打开", "Open in " + channel);
+  const instructions = zip ? translate("，解压后将 UnlockMac 拖入「应用程序」。", ", unzip it and drag UnlockMac to Applications.")
+                           : mac ? translate("，打开后将 UnlockMac 拖入「应用程序」。", ", open it and drag UnlockMac to Applications.")
                            : translate("，在 iPhone 上安装 UnlockMac。", " to install UnlockMac on your iPhone.");
   $('[data-instructions="' + platform + '"]').replaceChildren(link, instructions);
 }
