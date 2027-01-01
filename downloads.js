@@ -3,6 +3,13 @@
 // Newest release first. Keep older entries and their files at the original URLs.
 const macReleases = [
   {
+    version: "1.3.0",
+    build: 66,
+    download: "./downloads/UnlockMac-1.3.0-66.zip",
+    date: "2027-01-01",
+    notes: [["新增 Mac 设置向导，带你完成 iPhone 配对、选择锁屏和解锁功能。中途离开后，可从菜单栏继续设置。", "The new Mac setup assistant guides you through pairing your iPhone and choosing how to lock and unlock your Mac. Pick up where you left off from the menu bar."], ["授权时，小窗会提示你把 UnlockMac 图标拖到权限列表。需要重新打开应用时，设置进度会保留。", "On supported macOS versions, a floating window shows where to drag UnlockMac to grant access. Your setup progress is saved if the app needs to reopen."], ["自动解锁的两种方式现在并排显示，输入密码后也能分清当前密码和确认密码。", "Compare both Auto Unlock options side by side. Password fields now keep their labels visible as you type."]]
+  },
+  {
     version: "1.2.1",
     build: 65,
     download: "./downloads/UnlockMac-1.2.1-65.zip",
